@@ -36,7 +36,7 @@
         <button class="icon-button" id="shareButton" aria-label="分享本页" title="分享本页">
           <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.5-4.3M8.2 13.2l7.5 4.3"/></svg>
         </button>
-        <button class="avatar-button" aria-label="个人中心">LZ</button>
+        <button class="avatar-button" id="accountButton" aria-label="个人中心">登</button>
       </div>
     </header>
 
@@ -123,6 +123,19 @@
           <div><b class="p-jd">JD</b><span>京东</span><strong>品牌售后/履约时效</strong></div>
         </div>
 
+        <div class="api-console" aria-label="真实数据接口状态">
+          <div>
+            <span class="status-dot" id="apiStatusDot"></span>
+            <strong id="apiStatusText">演示数据模式</strong>
+            <small>配置后端地址后，将优先请求真实平台聚合接口；失败时自动保留演示数据。</small>
+          </div>
+          <label>
+            后端接口
+            <input id="apiEndpointInput" placeholder="例如：https://你的域名.com/api/search-products" />
+          </label>
+          <button class="secondary-button" id="saveApiEndpoint">保存接口</button>
+        </div>
+
         <div class="hero-stat">
           <span>本周已完成</span>
           <strong>24,680</strong>
@@ -133,16 +146,35 @@
         </div>
       </section>
 
+      <section class="image-result-section hidden" id="imageResult">
+        <div class="image-result-card">
+          <div class="uploaded-preview" id="uploadedPreview"></div>
+          <div class="image-result-copy">
+            <div class="eyebrow"><span>图片识别结果</span> 已生成可查询关键词</div>
+            <h2 id="imageResultTitle">识别为：户外便携折叠椅</h2>
+            <p>系统会先提取商品外观、材质、用途与可见配件，再用这些关键词到各平台查询同款和相似款。</p>
+            <div class="tag-cloud" id="imageTags"></div>
+          </div>
+          <div class="vision-score">
+            <strong id="visionScore">86%</strong>
+            <span>识别置信度</span>
+          </div>
+        </div>
+      </section>
+
       <section class="analysis-section" id="results">
         <div class="section-heading">
           <div>
             <div class="eyebrow"><span>分析报告</span> 最近更新于 2 分钟前</div>
             <h2>“<span id="resultQuery">户外铝合金折叠椅</span>” 比价结果</h2>
-            <p>已分析 <strong id="productCount">1,284</strong> 件商品 · 过滤低质商家与重复商品后，为你精选以下结果</p>
+            <p>已分析 <strong id="productCount">1,284</strong> 件商品 · <span id="dataSourceText">当前使用演示数据</span> · 过滤低质商家与重复商品后，为你精选以下结果</p>
           </div>
           <div class="heading-actions">
             <button class="secondary-button" id="saveReport">
               <svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-3-6 3z"/></svg>保存报告
+            </button>
+            <button class="secondary-button" id="historyButton">
+              <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v6h6"/><path d="M12 8v5l3 2"/></svg>历史
             </button>
             <button class="secondary-button" id="shareReport">
               <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.5-4.3M8.2 13.2l7.5 4.3"/></svg>分享
@@ -156,14 +188,14 @@
             <div class="rec-main">
               <div>
                 <span class="rec-kicker">综合最优选择</span>
-                <h3>牧森户外 · 月亮椅 Pro</h3>
-                <p>价格位于市场低位，但商家履约、材质参数与用户反馈均优于同价位商品。</p>
+                <h3 id="recTitle">牧森户外 · 月亮椅 Pro</h3>
+                <p id="recSummary">价格位于市场低位，但商家履约、材质参数与用户反馈均优于同价位商品。</p>
               </div>
               <div class="score-ring" style="--score:92">
-                <div><strong>92</strong><span>性价比</span></div>
+                <div><strong id="recScore">92</strong><span>性价比</span></div>
               </div>
             </div>
-            <div class="reason-grid">
+            <div class="reason-grid" id="reasonGrid">
               <div><i>¥</i><span><strong>价格低于均价 23%</strong><small>批发采购优势明显</small></span></div>
               <div><i>盾</i><span><strong>商家经营 8 年</strong><small>近半年纠纷率仅 0.2%</small></span></div>
               <div><i>星</i><span><strong>回购率 38%</strong><small>高于同类目 14%</small></span></div>
@@ -175,7 +207,7 @@
             <div class="card-topline">
               <div>
                 <span class="card-label">全网价格洞察</span>
-                <h3>¥39 <span>—</span> ¥289</h3>
+                <h3 id="priceRange">¥39 <span>—</span> ¥289</h3>
               </div>
               <span class="trend-badge">近 30 天 ↓ 8.2%</span>
             </div>
@@ -188,9 +220,9 @@
               <div class="chart-labels"><span>¥30</span><span>¥80</span><span>¥130</span><span>¥180</span><span>¥230+</span></div>
             </div>
             <div class="price-summary">
-              <div><span>建议采购价</span><strong>¥68—98</strong></div>
-              <div><span>全网中位价</span><strong>¥126</strong></div>
-              <div><span>预估零售毛利</span><strong class="green">42—58%</strong></div>
+              <div><span>建议采购价</span><strong id="recommendedPrice">¥68—98</strong></div>
+              <div><span>全网中位价</span><strong id="medianPrice">¥126</strong></div>
+              <div><span>预估零售毛利</span><strong class="green" id="marginEstimate">42—58%</strong></div>
             </div>
           </article>
         </div>
@@ -261,6 +293,44 @@
       <button id="clearCompare" class="text-button">清空</button>
       <button id="openCompare" class="primary-button" disabled>开始对比</button>
     </div>
+
+    <nav class="mobile-tabbar" aria-label="移动端快捷导航">
+      <a href="#search">搜索</a>
+      <a href="#results">结果</a>
+      <button id="mobileSaveReport">收藏</button>
+      <button id="mobileAccountButton">我的</button>
+    </nav>
+
+    <dialog id="accountDialog">
+      <div class="dialog-header">
+        <div><span class="eyebrow"><span>个人中心</span></span><h2 id="accountDialogTitle">登录后保存报告</h2></div>
+        <button id="closeAccount" class="icon-button" aria-label="关闭登录">×</button>
+      </div>
+      <div class="account-panel">
+        <p>当前版本先使用本地账号资料，后续可接入真实用户系统。收藏报告和历史查询会保存在本设备。</p>
+        <label>昵称<input id="loginName" placeholder="例如：LZ 选品" /></label>
+        <label>邮箱<input id="loginEmail" type="email" placeholder="name@example.com" /></label>
+        <button class="primary-button" id="loginButton">登录 / 更新资料</button>
+        <button class="text-button dark" id="logoutButton">退出本地账号</button>
+      </div>
+    </dialog>
+
+    <dialog id="historyDialog">
+      <div class="dialog-header">
+        <div><span class="eyebrow"><span>我的选品库</span></span><h2>收藏报告与历史查询</h2></div>
+        <button id="closeHistory" class="icon-button" aria-label="关闭历史">×</button>
+      </div>
+      <div class="library-panel">
+        <div>
+          <h3>收藏报告</h3>
+          <div id="favoriteList" class="library-list"></div>
+        </div>
+        <div>
+          <h3>历史查询</h3>
+          <div id="historyList" class="library-list"></div>
+        </div>
+      </div>
+    </dialog>
 
     <dialog id="shareDialog">
       <div class="dialog-header">

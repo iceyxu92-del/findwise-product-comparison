@@ -17,6 +17,14 @@
 }
 ```
 
+字段说明：
+
+- `query`：文字搜索词，图片识别后也会生成一个可搜索词。
+- `category`：前端选择的商品分类。
+- `platforms`：本次需要查询的平台列表。
+- `imageUrl`：可选，图片上传到后端或对象存储后的地址。
+- `image`：可选，也可以传识别关键词、置信度和标签。
+
 响应：
 
 ```json
@@ -55,8 +63,40 @@
 }
 ```
 
+前端兼容字段：
+
+- 商品价格支持 `price` 或 `salePrice`。
+- 商品链接支持 `sourceUrl` 或 `url`。
+- 商品标题支持 `title` 或 `name`。
+- 商家名称支持 `seller` 或 `shopName`。
+- 性价比分支持 `score` 或 `valueScore`。
+
 ## 实现注意
 
 - 后端负责平台授权、反作弊合规、接口限流和错误重试。
 - 统一不同平台的币种、规格、运费、起订量和评价口径。
 - 前端只展示聚合结果，不直接保存平台账号密钥。
+- 接口需要允许网页域名跨域访问，例如 GitHub Pages 域名。
+
+## 图片识别
+
+`POST /api/vision/recognize-product`
+
+请求：
+
+```json
+{
+  "imageUrl": "https://cdn.example.com/upload/product.jpg"
+}
+```
+
+响应：
+
+```json
+{
+  "title": "户外便携折叠椅",
+  "confidence": 0.86,
+  "tags": ["折叠结构", "铝合金", "露营户外", "轻便收纳"],
+  "query": "户外便携折叠椅 铝合金 露营"
+}
+```
