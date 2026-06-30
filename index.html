@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="寻价 - 跨平台商品查询、比价与性价比分析工具"
+    />
+    <title>寻价 · 全网商品比价分析</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="寻价首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M9 8.5h10.5L25 14v10H9z"/><circle cx="19" cy="14" r="1.5"/><path d="M7 11v15h15"/></svg>
+        </span>
+        <span>寻价</span>
+        <em>Findwise</em>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a class="active" href="#search">智能比价</a>
+        <a href="#results">选品库</a>
+        <a href="#method">数据说明</a>
+        <a href="#integration">接入方案</a>
+      </nav>
+      <div class="header-actions">
+        <span class="live-pill"><i></i> 8 个平台在线</span>
+        <button class="icon-button" id="shareButton" aria-label="分享本页" title="分享本页">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.5-4.3M8.2 13.2l7.5 4.3"/></svg>
+        </button>
+        <button class="avatar-button" aria-label="个人中心">LZ</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="search">
+        <div class="hero-copy">
+          <div class="eyebrow"><span>AI 选品助手</span> 一次搜索，看懂全网价格</div>
+          <h1>找到好商品，<br /><strong>不必靠运气。</strong></h1>
+          <p>输入名称、品类或上传图片，快速比较 1688、亚马逊、淘宝等平台的价格、商家与真实性价比。</p>
+        </div>
+
+        <div class="search-shell">
+          <div class="search-tabs" role="tablist" aria-label="搜索方式">
+            <button class="search-tab active" data-mode="text" role="tab" aria-selected="true">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+              文字搜索
+            </button>
+            <button class="search-tab" data-mode="image" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m5.5 17 5-5 3.5 3 2.5-2.5 3 4.5"/></svg>
+              图片找同款
+            </button>
+          </div>
+
+          <div class="search-body" id="textSearchPanel">
+            <div class="query-row">
+              <div class="query-input-wrap">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+                <input
+                  id="queryInput"
+                  type="search"
+                  value="户外铝合金折叠椅"
+                  placeholder="输入商品名称、型号或描述..."
+                  aria-label="商品搜索关键词"
+                />
+                <button id="clearQuery" class="clear-query" aria-label="清空搜索">×</button>
+              </div>
+              <select id="categorySelect" aria-label="选择商品分类">
+                <option value="户外用品">户外用品</option>
+                <option value="家居日用">家居日用</option>
+                <option value="消费电子">消费电子</option>
+                <option value="服饰配件">服饰配件</option>
+                <option value="美妆个护">美妆个护</option>
+              </select>
+              <button class="primary-button" id="searchButton">
+                <span>开始全网查询</span>
+                <svg viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+              </button>
+            </div>
+            <div class="search-options">
+              <span>搜索平台</span>
+              <label class="platform-check checked"><input checked type="checkbox" value="1688" /><b class="p-1688">1688</b>1688</label>
+              <label class="platform-check checked"><input checked type="checkbox" value="Amazon" /><b class="p-amazon">a</b>Amazon</label>
+              <label class="platform-check checked"><input checked type="checkbox" value="淘宝" /><b class="p-taobao">淘</b>淘宝</label>
+              <label class="platform-check checked"><input checked type="checkbox" value="京东" /><b class="p-jd">JD</b>京东</label>
+              <label class="platform-check"><input type="checkbox" value="Temu" /><b class="p-temu">T</b>Temu</label>
+              <button class="more-platforms">+ 更多平台</button>
+            </div>
+          </div>
+
+          <div class="image-search-body hidden" id="imageSearchPanel">
+            <input type="file" id="imageInput" accept="image/*" hidden />
+            <button class="upload-zone" id="uploadZone">
+              <span class="upload-icon">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m12 15V8m-3 3 3-3 3 3"/><path d="M7 19v2h10v-2"/></svg>
+              </span>
+              <span class="upload-copy"><strong>上传商品图片，自动识别同款</strong><small>支持 JPG、PNG、WEBP，最大 10MB</small></span>
+              <span class="secondary-button">选择图片</span>
+            </button>
+          </div>
+
+          <div class="quick-searches">
+            <span>试试这些：</span>
+            <button>迷你投影仪</button>
+            <button>便携榨汁杯</button>
+            <button>露营氛围灯</button>
+            <button>人体工学椅</button>
+          </div>
+        </div>
+
+        <div class="source-strip" aria-label="平台数据源状态">
+          <div><b class="p-1688">1688</b><span>工厂货源</span><strong>价格/起订量/发货地</strong></div>
+          <div><b class="p-amazon">a</b><span>Amazon</span><strong>海外零售/评价趋势</strong></div>
+          <div><b class="p-taobao">淘</b><span>淘宝</span><strong>零售价格/销量热度</strong></div>
+          <div><b class="p-jd">JD</b><span>京东</span><strong>品牌售后/履约时效</strong></div>
+        </div>
+
+        <div class="hero-stat">
+          <span>本周已完成</span>
+          <strong>24,680</strong>
+          <span>次商品比价</span>
+          <div class="avatar-stack" aria-label="近期使用用户">
+            <i style="--c:#d7ad82">Q</i><i style="--c:#8eb1a0">M</i><i style="--c:#d7c987">J</i><i style="--c:#9ca6c2">+</i>
+          </div>
+        </div>
+      </section>
+
+      <section class="analysis-section" id="results">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span>分析报告</span> 最近更新于 2 分钟前</div>
+            <h2>“<span id="resultQuery">户外铝合金折叠椅</span>” 比价结果</h2>
+            <p>已分析 <strong id="productCount">1,284</strong> 件商品 · 过滤低质商家与重复商品后，为你精选以下结果</p>
+          </div>
+          <div class="heading-actions">
+            <button class="secondary-button" id="saveReport">
+              <svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-3-6 3z"/></svg>保存报告
+            </button>
+            <button class="secondary-button" id="shareReport">
+              <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.5-4.3M8.2 13.2l7.5 4.3"/></svg>分享
+            </button>
+          </div>
+        </div>
+
+        <div class="insight-grid">
+          <article class="recommendation-card">
+            <div class="card-label"><span class="spark">✦</span> AI 采购建议</div>
+            <div class="rec-main">
+              <div>
+                <span class="rec-kicker">综合最优选择</span>
+                <h3>牧森户外 · 月亮椅 Pro</h3>
+                <p>价格位于市场低位，但商家履约、材质参数与用户反馈均优于同价位商品。</p>
+              </div>
+              <div class="score-ring" style="--score:92">
+                <div><strong>92</strong><span>性价比</span></div>
+              </div>
+            </div>
+            <div class="reason-grid">
+              <div><i>¥</i><span><strong>价格低于均价 23%</strong><small>批发采购优势明显</small></span></div>
+              <div><i>盾</i><span><strong>商家经营 8 年</strong><small>近半年纠纷率仅 0.2%</small></span></div>
+              <div><i>星</i><span><strong>回购率 38%</strong><small>高于同类目 14%</small></span></div>
+            </div>
+            <button class="rec-button" data-product-id="1">查看推荐商品 <span>→</span></button>
+          </article>
+
+          <article class="price-card">
+            <div class="card-topline">
+              <div>
+                <span class="card-label">全网价格洞察</span>
+                <h3>¥39 <span>—</span> ¥289</h3>
+              </div>
+              <span class="trend-badge">近 30 天 ↓ 8.2%</span>
+            </div>
+            <div class="price-chart" aria-label="价格分布图">
+              <div class="chart-axis"><span>商品数</span><span>412</span><span>206</span><span>0</span></div>
+              <div class="bars">
+                <i style="--h:31%"></i><i style="--h:48%"></i><i style="--h:82%"></i><i style="--h:100%" class="best"></i><i style="--h:92%"></i><i style="--h:69%"></i><i style="--h:47%"></i><i style="--h:30%"></i><i style="--h:19%"></i><i style="--h:11%"></i>
+                <em>高性价比区间</em>
+              </div>
+              <div class="chart-labels"><span>¥30</span><span>¥80</span><span>¥130</span><span>¥180</span><span>¥230+</span></div>
+            </div>
+            <div class="price-summary">
+              <div><span>建议采购价</span><strong>¥68—98</strong></div>
+              <div><span>全网中位价</span><strong>¥126</strong></div>
+              <div><span>预估零售毛利</span><strong class="green">42—58%</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="result-toolbar">
+          <div class="platform-filters" role="group" aria-label="按平台筛选">
+            <button class="filter-button active" data-platform="全部">全部 <span>28</span></button>
+            <button class="filter-button" data-platform="1688">1688 <span>12</span></button>
+            <button class="filter-button" data-platform="Amazon">Amazon <span>6</span></button>
+            <button class="filter-button" data-platform="淘宝">淘宝 <span>7</span></button>
+            <button class="filter-button" data-platform="京东">京东 <span>3</span></button>
+          </div>
+          <div class="result-controls">
+            <label>排序
+              <select id="sortSelect">
+                <option value="score">综合推荐</option>
+                <option value="price-low">价格从低到高</option>
+                <option value="price-high">价格从高到低</option>
+                <option value="rating">商家评分</option>
+              </select>
+            </label>
+            <button class="filter-trigger">
+              <svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10m-7 5h4"/><circle cx="8" cy="7" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg>
+              筛选
+            </button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-state hidden" id="emptyState">
+          <strong>暂时没有符合条件的商品</strong>
+          <span>换个平台、调整排序或重新搜索一个更宽泛的关键词试试。</span>
+        </div>
+
+        <button class="load-more" id="loadMore">加载更多精选商品 <span>↓</span></button>
+      </section>
+
+      <section class="method-section" id="method">
+        <div>
+          <div class="eyebrow"><span>决策有依据</span></div>
+          <h2>不只比较价格，<br />更判断值不值得买。</h2>
+        </div>
+        <div class="method-list">
+          <article><b>01</b><h3>跨平台聚合</h3><p>统一规格与币种，去除重复商品，快速看清真实价格带。</p></article>
+          <article><b>02</b><h3>商家可信度</h3><p>综合经营年限、履约率、纠纷率和真实评价识别优质卖家。</p></article>
+          <article><b>03</b><h3>AI 性价比分析</h3><p>结合价格、用料、销量与口碑，输出直观采购建议。</p></article>
+        </div>
+      </section>
+
+      <section class="integration-section" id="integration">
+        <div class="integration-copy">
+          <div class="eyebrow"><span>上线方案</span> 可分享、可接真实数据</div>
+          <h2>先用静态页面快速分享，后续接入平台数据服务。</h2>
+          <p>当前版本是可交互前端原型，适合拿给团队或客户演示。正式上线时，前端通过统一接口请求后端，由后端处理平台授权、价格归一、重复商品合并和性价比评分。</p>
+        </div>
+        <div class="pipeline">
+          <article><span>1</span><h3>用户输入</h3><p>商品名称、类目、图片或型号。</p></article>
+          <article><span>2</span><h3>统一查询接口</h3><p>后端调用 1688、Amazon、淘宝、京东等合规 API 或数据服务。</p></article>
+          <article><span>3</span><h3>归一与评分</h3><p>统一币种、规格、起订量、运费、销量和商家可信度。</p></article>
+          <article><span>4</span><h3>报告分享</h3><p>生成带查询条件的链接，其他人打开即可看到同一份分析。</p></article>
+        </div>
+      </section>
+    </main>
+
+    <div class="compare-bar" id="compareBar" aria-live="polite">
+      <div><strong>对比清单</strong><span id="compareCount">已选择 0/3 件商品</span></div>
+      <div class="compare-items" id="compareItems"></div>
+      <button id="clearCompare" class="text-button">清空</button>
+      <button id="openCompare" class="primary-button" disabled>开始对比</button>
+    </div>
+
+    <dialog id="shareDialog">
+      <div class="dialog-header">
+        <div><span class="eyebrow"><span>分享报告</span></span><h2>把这次比价发给其他人</h2></div>
+        <button id="closeShare" class="icon-button" aria-label="关闭分享">×</button>
+      </div>
+      <div class="share-panel">
+        <p>链接会带上当前商品关键词和分类。部署到公开网址后，别人打开链接即可使用这个页面。</p>
+        <label>
+          分享链接
+          <input id="shareLinkInput" readonly />
+        </label>
+        <button class="primary-button" id="copyShareLink">复制链接</button>
+      </div>
+    </dialog>
+
+    <dialog id="compareDialog">
+      <div class="dialog-header">
+        <div><span class="eyebrow"><span>商品对比</span></span><h2>核心指标，一眼看懂</h2></div>
+        <button id="closeCompare" class="icon-button" aria-label="关闭对比">×</button>
+      </div>
+      <div class="comparison-table" id="comparisonTable"></div>
+    </dialog>
+
+    <div class="search-progress" id="searchProgress">
+      <div class="progress-card">
+        <span class="scan-orb"><i></i></span>
+        <h3>正在全网寻找好商品</h3>
+        <p id="progressText">正在连接 1688、Amazon、淘宝与京东...</p>
+        <div class="progress-track"><i></i></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
