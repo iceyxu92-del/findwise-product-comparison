@@ -24,7 +24,7 @@ vercel deploy --prod
 1. 新建一个 GitHub 仓库。
 2. 把本目录文件推送到 `main` 分支。
 3. 到仓库的 `Settings -> Pages`，选择 `Deploy from a branch`。
-4. 分支选择 `main`，目录选择 `/root`。
+4. 分支选择 `main`，目录选择 `/docs`。
 5. 保存后会生成公开访问地址。
 
 ## 备选方案：Netlify

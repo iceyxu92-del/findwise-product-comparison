@@ -28,6 +28,8 @@ python3 -m http.server 4173
 
 更详细的发布步骤见 [DEPLOY.md](./DEPLOY.md)。
 
+GitHub Pages 当前使用 `docs/` 目录发布；根目录保留源码、说明和部署配置。
+
 分享按钮会把当前查询关键词和分类写入 URL 参数，例如：
 
 ```text
